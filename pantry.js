@@ -45,6 +45,7 @@ eggplant|aubergine,eggplants|f|v|90|eggplant|#54305f
 broccoli|broccolini|f|v|80|broccoli|#3f8a3c
 cauliflower||f|v|110|broccoli|#efe4c4
 mushroom|mushrooms,button mushrooms,swiss brown mushrooms|f|v|80|mushroom|#cfae8c
+dried mushrooms|dried porcini,porcini,dried shiitake|p|||mushroom|#8a6440
 spinach|baby spinach,silverbeet,english spinach|f|v|30|leaf|#3d8c43
 rocket|arugula|f|v|25|leaf|#5a9a3c
 kale||f|v|50|leaf|#386b3c
@@ -192,7 +193,7 @@ const SWAPS = {
 'prawn':['white fish|1|Cut into chunks. Softer, less sweet.','chicken breast|1|Slice thinly and cook right through.','-|A plainer dish. Add extra vegetables or beans.'],
 'bacon':['ham|1|Less smoky and less fat, so add a little oil.','mushroom|1|Vegetarian. Add a pinch of smoked paprika.','-|Less salty and smoky. Season a little more.'],
 'tofu':['haloumi|1|Saltier and chewier.','chicken breast|1|No longer vegetarian. Cook right through.','-|Less filling. Add an egg or some nuts.'],
-'onion':['shallot|1|Sweeter and finer.','leek|1|Milder and softer.','red onion|1|A little sweeter, with some colour.','garlic powder|each=1 tsp;cup=1 tsp|Use onion powder if you have it. Gives flavour but no body.','-|Less sweetness and depth. The dish still works.'],
+'onion':['shallot|each=4 each;1|Sweeter and finer.','leek|1|Milder and softer.','red onion|1|A little sweeter, with some colour.','garlic powder|each=1 tsp;cup=1 tsp|Use onion powder if you have it. Gives flavour but no body.','-|Less sweetness and depth. The dish still works.'],
 'red onion':['onion|1|Sharper when raw. Soak slices in cold water for 5 minutes.','shallot|1|Finer and sweeter.','-|Less bite and colour.'],
 'shallot':['onion|0.5|Stronger, so use half.','red onion|0.5|Sharper, with more colour.','-|Slightly flatter flavour.'],
 'spring onion':['red onion|0.25|Slice very thinly. Sharper.','leek|0.5|Cook it rather than using it raw.','-|Loses a little freshness and crunch.'],
@@ -204,13 +205,14 @@ const SWAPS = {
 'tomato paste':['tomato sauce|1|Sweeter. Skip any added sugar.','canned tomatoes|3|Looser. Simmer longer to thicken.','-|Less depth and colour.'],
 'capsicum':['zucchini|1|Milder and softer.','carrot|0.75|Sweeter and firmer. Slice thinly.','-|Less sweetness and crunch.'],
 'chilli':['chilli flakes|each=0.5 tsp;tbsp=1 tsp;tsp=0.25 tsp|Drier heat. Add early in the cooking.','capsicum|0.5|No heat, so good for kids.','-|No heat. Everything else stays the same.'],
-'carrot':['sweet potato|1|Softer and sweeter.','pumpkin|1|Softer. Cooks faster.','-|Slightly less sweet.'],
+'carrot':['sweet potato|1|Softer and sweeter.','pumpkin|each=0.75 cup;1|Softer. Cooks faster.','-|Slightly less sweet.'],
 'celery':['carrot|1|Sweeter.','leek|1|Softer, more onion flavour.','-|Slightly less savoury. Few people will notice.'],
 'potato':['sweet potato|1|Sweeter and quicker to soften.','pumpkin|1|Softer and sweeter.','-|Less filling. Serve with bread or rice.'],
 'pumpkin':['sweet potato|1|Very close. Slightly denser.','carrot|1|Firmer. Roast 10 minutes longer.','-|You lose the main vegetable. Double the chickpeas or greens.'],
 'zucchini':['eggplant|1|Softer, soaks up more oil.','capsicum|1|Sweeter.','-|A little less bulk.'],
 'broccoli':['cauliflower|1|Milder and nuttier.','green beans|1|Crunchier. Cooks a bit faster.','bok choy|1|Softer. Cooks in 2 minutes.','-|Less green on the plate. Nothing else changes.'],
 'mushroom':['zucchini|1|Milder and wetter.','eggplant|1|Meaty, needs more oil.','-|Less savoury. Add a splash of soy.'],
+'dried mushrooms':['mushroom|10|Fresh, browned well. Milder. Use extra stock in place of the soaking liquid.','-|Less earthy. Use extra stock in place of the soaking liquid.'],
 'spinach':['kale|1|Tougher. Cook 3 minutes longer.','bok choy|1|Crunchier stems.','peas|0.5|Sweeter. Good for kids.','-|Less green. Nothing else changes.'],
 'rocket':['spinach|1|Milder, less peppery.','lettuce|1|Crunchy and mild.','-|No fresh bite. Add extra herbs.'],
 'bok choy':['spinach|1|Wilts much faster.','broccoli|1|Crunchier. Cook 2 minutes longer.','-|Less green. Nothing else changes.'],
@@ -258,7 +260,7 @@ const SWAPS = {
 'kidney beans':['black beans|1|Softer and earthier.','chickpeas|1|Nuttier.','-|Less filling.'],
 'chickpeas':['cannellini beans|1|Creamier. They will not crisp as well.','lentils|0.6|Use cooked lentils. Softer.','-|Less protein. Add nuts or cheese.'],
 'lentils':['chickpeas|1.5|Cooked or canned. Chunkier, cut the liquid by half.','-|This is the main ingredient.'],
-'stock':['white wine|0.25|Make up the rest with water. Tangier.','miso|cup=1 tbsp;L=4 tbsp;ml=0.06 tbsp|Dissolve in the same amount of hot water.','-|Use water and add salt. Less savoury.'],
+'stock':['white wine|0.25|Make up the rest with water. Tangier.','miso|cup=1 tbsp;ml=0.004 tbsp|Dissolve in the same amount of hot water.','-|Use water and add salt. Less savoury.'],
 'red wine':['stock|1|Add a splash of vinegar. Less rich.','-|Use stock or water. Less depth.'],
 'white wine':['stock|1|Add a squeeze of lemon.','-|Use water and lemon. Less depth.'],
 'flour':['cornflour|0.5|For thickening only, not baking.','oats|1|Blend to a powder. Denser bakes.','-|For thickening, simmer longer. For baking you need it.'],
