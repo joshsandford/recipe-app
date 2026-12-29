@@ -17,7 +17,7 @@ const store={db:null,
    if(this.db){await new Promise(ok=>{const t=setTimeout(ok,10000);this.db.collection('recipes').onSnapshot(s=>{clearTimeout(t);own=s.docs.map(d=>JSON.parse(JSON.stringify(d.data())));merge();ok();if(ready&&!sheet.open&&!/^#(add|edit)/.test(location.hash))keepScroll(route)},()=>{clearTimeout(t);ok()})});return}
    this.off=true;return}
   try{own=await tx('readonly',s=>s.getAll())||[];navigator.storage?.persist?.()}catch{this.off=true}merge()},
- async save(r){r.updated=Date.now();r=JSON.parse(JSON.stringify(r));const was=own.slice();own=own.filter(x=>x.id!==r.id).concat(r);merge();
+ async save(r,stamp=true){if(stamp)r.updated=Date.now();r=JSON.parse(JSON.stringify(r));const was=own.slice();own=own.filter(x=>x.id!==r.id).concat(r);merge();
   try{if(this.db)await this.db.doc('recipes/'+r.id).set(r);else if(this.off)throw 0;else await tx('readwrite',s=>s.put(r))}catch(e){own=was;merge();toast('That did not save. Please try again.');throw e}},
  async del(id){if(this.db)await this.db.doc('recipes/'+id).delete();else await tx('readwrite',s=>s.delete(id));own=own.filter(x=>x.id!==id);merge()}};
 let own=[],all=[],ready=false;const merge=()=>{all=own.length?own.slice():SAMPLES.slice();all.sort((a,b)=>a.title.localeCompare(b.title));knownChefs=[...new Set(all.map(r=>r.chef).filter(Boolean))]};
@@ -211,8 +211,13 @@ function settings(){openSheet(shHead('Backup and settings',own.length?`${own.len
    if(inClaude){if(dl)await dl.save({filename:name,data});else toast('Saving files is not available here')}
    else{const f=new File([data],name,{type:'application/json'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}}}catch(e){if(e?.name!=='AbortError')toast('The backup was not saved')}};
  $('#rs').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());const L=(j.recipes||[]).filter(r=>r&&/^[\w-]+$/.test(r.id)&&r.title&&Array.isArray(r.ingredients)&&Array.isArray(r.steps));if(!L.length)throw 0;let n=0;
-   for(const r of L){const h=own.find(x=>x.id===r.id);if(h&&(h.updated||0)>=(r.updated||0))continue;const u=r.updated;if(inClaude)for(const k of['photo','ingPhoto'])if(r[k]?.startsWith('data:')){if(assets)r[k]=await keepPhoto(await(b=>new Blob([Uint8Array.from(atob(b[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'}))(r[k].split(',')));else delete r[k]}r.checks??=[];await store.save(r);n++}
-   sheet.close();route();toast(n?`${n} recipes added`:'You already have all of these')}catch{toast('That file is not a recipe backup')}}}
+   for(const r of L){const h=own.find(x=>x.id===r.id);
+     if(j.fromClaude){if(h&&!(h.base!=null&&h.updated===h.base&&r.updated>h.base)){ // yours may have edits: only fill in what is blank
+        const f={...h};let ch=false;for(const k of['chef','desc','serves','prep','cook'])if((f[k]==null||f[k]==='')&&r[k]!=null&&r[k]!==''){f[k]=r[k];ch=true}
+        if(ch){f.checks=(f.checks||[]).filter(c=>!(c.k==='chef'&&f.chef||c.k==='serves'&&f.serves));await store.save(f);n++}continue}
+       r.base=r.updated;if(h?.fave)r.fave=true}
+     else if(h&&(h.updated||0)>=(r.updated||0))continue;if(inClaude)for(const k of['photo','ingPhoto'])if(r[k]?.startsWith('data:')){if(assets)r[k]=await keepPhoto(await(b=>new Blob([Uint8Array.from(atob(b[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'}))(r[k].split(',')));else delete r[k]}r.checks??=[];r.updated??=Date.now();await store.save(r,false);n++}
+   sheet.close();route();toast(n?`${n} ${n===1?'recipe':'recipes'} added or updated`:'You already have all of these')}catch{toast('That file is not a recipe backup')}}}
 
 // Moving around
 let cameFrom=false,last='';
